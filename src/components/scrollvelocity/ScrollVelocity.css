@@ -1,0 +1,49 @@
+.scroll-velocity-band {
+  width: 100%;
+  background: #720F14;
+  overflow: hidden;
+}
+
+.parallax {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.75rem, 4vw, 3.25rem) 0;
+}
+
+.parallax + .parallax {
+  border-top: 1px solid rgba(238, 182, 172, 0.55);
+}
+
+.scroller {
+  display: flex;
+  white-space: nowrap;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(2.65rem, 8vw, 6.5rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: 0;
+  color: #FBFCEF;
+}
+
+.scroll-velocity-band .parallax:nth-child(2) .scroller {
+  color: #EEB6AC;
+}
+
+.scroller span {
+  flex-shrink: 0;
+}
+
+.marquee-text {
+  padding-right: 0.28em;
+}
+
+@media (max-width: 768px) {
+  .parallax {
+    padding: 1.45rem 0;
+  }
+
+  .scroller {
+    font-size: clamp(2.1rem, 13vw, 4rem);
+  }
+}

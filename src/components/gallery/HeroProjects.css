@@ -1,0 +1,32 @@
+.hero-projects {
+  padding-bottom: var(--space-2xl);
+}
+
+.projects-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.projects-gallery-wrapper {
+  height: 500px;
+  position: relative;
+  margin: var(--space-lg) 0 var(--space-xl);
+}
+
+.projects-cta {
+  margin-top: var(--space-lg);
+}
+
+@media (max-width: 768px) {
+  .projects-gallery-wrapper {
+    height: 400px;
+  }
+}
+
+@media (max-width: 480px) {
+  .projects-gallery-wrapper {
+    height: 320px;
+  }
+}
