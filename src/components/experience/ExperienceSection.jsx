@@ -172,9 +172,6 @@ const ExperienceSection = () => {
                         <h3 className="experience-company">{exp.company}</h3>
                         <p className="experience-role">{exp.role}</p>
                       </div>
-                      <div className="experience-swap-footer">
-                        <span className="experience-click-cue">Click card to view details below</span>
-                      </div>
                     </Card>
                   ))}
                 </CardSwap>
