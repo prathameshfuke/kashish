@@ -1,5 +1,10 @@
 .about {
-  background-color: var(--bg-card);
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+}
+
+.about .diamond {
+  background-color: #EEB6AC;
 }
 
 .about-title-wrapper {
@@ -26,12 +31,12 @@
   font-family: var(--font-body);
   font-size: var(--text-lg);
   line-height: 1.7;
-  color: var(--text-primary);
+  color: var(--text-light);
   opacity: 0.85;
 }
 
 .about-bio-accent {
-  color: var(--accent);
+  color: #EEB6AC;
   font-weight: 500;
   opacity: 1;
 }
@@ -41,38 +46,57 @@
   top: calc(var(--nav-height) + 3rem);
 }
 
-.about-model-placeholder {
+.about-photo-card {
   width: 100%;
-  aspect-ratio: 1;
-  max-width: 380px;
+  max-width: 360px;
   background-color: var(--color-ivory);
   border-radius: var(--border-radius);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: var(--space-lg);
-  padding: var(--space-lg);
-  box-shadow: var(--shadow-card);
+  gap: var(--space-sm);
+  padding: 12px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
   margin: 0 auto;
+  overflow: hidden;
+  transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
 }
 
-.about-model-inner {
+.about-photo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.45);
+}
+
+.about-photo-container {
   width: 100%;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-primary);
+  aspect-ratio: 3 / 4;
+  border-radius: calc(var(--border-radius) - 4px);
+  overflow: hidden;
+  background-color: var(--color-warm-cream);
+}
+
+.about-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.about-photo-card:hover .about-photo {
+  transform: scale(1.03);
 }
 
 .about-model-caption {
   font-family: var(--font-body);
   font-size: var(--text-xs);
-  color: var(--accent-gold);
+  color: var(--color-royal-ink);
+  opacity: 0.8;
   text-align: center;
-  font-style: italic;
+  font-style: normal;
   line-height: 1.5;
+  padding: var(--space-xs) var(--space-sm) var(--space-xs);
 }
 
 @media (max-width: 768px) {
@@ -85,9 +109,7 @@
     position: static;
   }
 
-  .about-model-placeholder {
-    max-width: 300px;
-    aspect-ratio: auto;
-    padding: var(--space-xl) var(--space-lg);
+  .about-photo-card {
+    max-width: 320px;
   }
 }

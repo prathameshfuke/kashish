@@ -356,6 +356,7 @@ class InfiniteGridMenu {
     Promise.all(this.items.map(item => new Promise(resolve => {
       const img = new Image(); img.crossOrigin = 'anonymous';
       img.onload = () => resolve(img); img.onerror = () => resolve(null); img.src = item.image;
+      if (img.complete && img.naturalWidth !== 0) resolve(img);
     }))).then(images => {
       images.forEach((img, i) => {
         if (!img) return;
@@ -493,7 +494,7 @@ export default function InfiniteMenu({ items = [], scale = 1.0 }) {
 
   const handleButtonClick = () => {
     if (!activeItem?.link) return;
-    if (activeItem.link.startsWith('http')) window.open(activeItem.link, '_blank');
+    if (activeItem.link.startsWith('http')) window.open(activeItem.link, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -503,9 +504,18 @@ export default function InfiniteMenu({ items = [], scale = 1.0 }) {
         <>
           <h2 className={`face-title ${isMoving ? 'inactive' : 'active'}`}>{activeItem.title}</h2>
           <p className={`face-description ${isMoving ? 'inactive' : 'active'}`}>{activeItem.description}</p>
-          <div onClick={handleButtonClick} className={`action-button ${isMoving ? 'inactive' : 'active'}`}>
-            <p className="action-button-icon">&#x2197;</p>
-          </div>
+          {activeItem.link?.startsWith('http') && (
+            <div
+              onClick={handleButtonClick}
+              onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), handleButtonClick())}
+              role="button"
+              tabIndex={0}
+              aria-label={`View ${activeItem.title} on Behance`}
+              className={`action-button ${isMoving ? 'inactive' : 'active'}`}
+            >
+              <p className="action-button-icon">&#x2197;</p>
+            </div>
+          )}
         </>
       )}
     </div>

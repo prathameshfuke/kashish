@@ -21,24 +21,6 @@
   object-fit: cover;
 }
 
-.loading-video-cover {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  gap: 1rem;
-  padding: 2rem;
-  background: #000000;
-  color: var(--color-ivory);
-  opacity: 1;
-  transition: opacity 0.45s var(--ease-out);
-  pointer-events: none;
-}
-
-.loading-video-cover.is-ready {
-  opacity: 0;
-}
-
 .loading-skip {
   position: absolute;
   right: clamp(1rem, 3vw, 2.5rem);
@@ -75,28 +57,9 @@
   outline-offset: 3px;
 }
 
-.loading-mark {
-  font-family: var(--font-display);
-  font-size: clamp(2.25rem, 6vw, 6rem);
-  font-weight: 300;
-  line-height: 1;
-  color: var(--color-ivory);
-}
-
-.loading-rule {
-  width: min(220px, 44vw);
-  height: 1px;
-  background: var(--color-ivory);
-  opacity: 0.45;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .loading-video {
     animation: none;
-  }
-
-  .loading-video-cover {
-    transition: none;
   }
 
   .loading-skip {

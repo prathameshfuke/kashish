@@ -1,8 +1,12 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Mail } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import KSMonogram from './KSMonogram';
+import nameLogo from '../../assets/name-logo.png';
+import linkedinLogo from '../../assets/icons/linkedin.svg';
+import behanceLogo from '../../assets/icons/behance.svg';
+import BrandIcon from '../common/BrandIcon';
+import { socials } from '../../data/projects';
 import './CardNav.css';
 
 const CardNav = ({
@@ -10,7 +14,7 @@ const CardNav = ({
   ease = 'power3.out',
   baseColor = '#F5F3ED',
   menuColor = '#000000',
-  buttonBgColor = '#E9532C',
+  buttonBgColor = '#B31217',
   buttonTextColor = '#F5F3ED'
 }) => {
   const navigate = useNavigate();
@@ -24,8 +28,8 @@ const CardNav = ({
     {
       label: 'About',
       href: '/#about',
-      bgColor: '#000000',
-      textColor: '#F5F3ED',
+      bgColor: '#720F14',
+      textColor: '#FBFCEF',
       links: [
         { label: 'Bio', ariaLabel: 'About Bio', href: '/#about' },
         { label: 'Experience', ariaLabel: 'About Experience', href: '/#experience' },
@@ -35,8 +39,8 @@ const CardNav = ({
     {
       label: 'Work',
       href: '/work',
-      bgColor: '#000000',
-      textColor: '#F5F3ED',
+      bgColor: '#720F14',
+      textColor: '#FBFCEF',
       links: [
         { label: 'Featured', ariaLabel: 'Featured Projects', href: '/#projects' },
         { label: 'All Work', ariaLabel: 'All Work', href: '/work' }
@@ -45,12 +49,12 @@ const CardNav = ({
     {
       label: 'Contact',
       href: '/contact',
-      bgColor: '#000000',
-      textColor: '#F5F3ED',
+      bgColor: '#720F14',
+      textColor: '#FBFCEF',
       links: [
-        { label: 'Email', ariaLabel: 'Email', href: '/contact' },
-        { label: 'LinkedIn', ariaLabel: 'LinkedIn', href: '/contact' },
-        { label: 'Behance', ariaLabel: 'Behance', href: '/contact' }
+        { label: 'Email', ariaLabel: 'Email Kashish', href: `mailto:${socials.email}`, icon: <Mail size={16} aria-hidden="true" /> },
+        { label: 'LinkedIn', ariaLabel: 'Kashish on LinkedIn', href: socials.linkedin, target: '_blank', icon: <BrandIcon src={linkedinLogo} size={16} /> },
+        { label: 'Behance', ariaLabel: 'Kashish on Behance', href: socials.behance, target: '_blank', icon: <BrandIcon src={behanceLogo} size={16} /> }
       ]
     }
   ];
@@ -164,7 +168,7 @@ const CardNav = ({
   };
 
   const handleLinkClick = (e, href, target) => {
-    if (target === '_blank') return; // let it open naturally
+    if (target === '_blank' || href.startsWith('mailto:')) return; // let it open naturally
     
     e.preventDefault();
     toggleMenu();
@@ -215,7 +219,7 @@ const CardNav = ({
           </div>
 
           <div className="logo-container" onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>
-            <KSMonogram color={menuColor} size={28} />
+            <img src={nameLogo} alt="Kashish Oswal" className="nav-logo-img" height="30" />
           </div>
 
           <button
@@ -255,7 +259,7 @@ const CardNav = ({
                     aria-label={lnk.ariaLabel}
                     onClick={(e) => handleLinkClick(e, lnk.href, lnk.target)}
                   >
-                    <ArrowUpRight size={16} className="nav-card-link-icon" aria-hidden="true" />
+                    {lnk.icon ?? <ArrowUpRight size={16} className="nav-card-link-icon" aria-hidden="true" />}
                     {lnk.label}
                   </a>
                 ))}

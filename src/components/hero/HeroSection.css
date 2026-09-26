@@ -9,54 +9,38 @@
   overflow: hidden;
 }
 
-.hero-content {
-  text-align: center;
-  max-width: 900px;
+/* Kashish's own artwork, transparent PNG straight onto the hero background */
+.hero-graphic {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  width: min(100%, 980px);
 }
 
-.hero-diamond-wrapper {
-  margin-bottom: var(--space-lg);
-  display: flex;
-  justify-content: center;
-}
-
-.hero-diamond {
-  width: 10px;
-  height: 10px;
-}
-
-.hero-name {
-  font-family: var(--font-display);
-  font-size: var(--text-hero);
-  font-weight: 300;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  color: var(--text-primary);
-  margin-bottom: var(--space-md);
-}
-
-.hero-rule {
-  width: 120px;
-  height: 1px;
-  background-color: var(--accent-gold);
-  margin: var(--space-lg) auto;
-}
-
-.hero-subtitle {
-  font-family: var(--font-body);
-  font-size: var(--text-lg);
-  font-weight: 400;
-  color: var(--text-primary);
-  opacity: 0.7;
-  line-height: 1.5;
-  letter-spacing: 0.02em;
-}
-
-.hero-subtitle-fields {
-  font-size: var(--text-base);
-  opacity: 0.6;
+.hero-graphic-link {
   display: block;
-  margin-top: 0.3rem;
+  transition: transform 0.5s var(--ease-out), opacity 0.5s var(--ease-out);
+}
+
+.hero-graphic-link:hover,
+.hero-graphic-link:focus-visible {
+  transform: scale(1.025);
+  opacity: 0.94;
+}
+
+.hero-graphic img {
+  width: 100%;
+  height: auto;
+}
+
+/* Paper grain — static SVG noise, hero background only */
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.07 0 0 0 0 0.07 0 0 0 0 0.11 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Scroll Cue */
@@ -92,11 +76,24 @@
 
 @media (max-width: 768px) {
   .hero {
-    padding: 8rem var(--space-md) var(--space-xl);
+    padding: 8rem var(--space-md) 9rem;
     min-height: 85vh;
+    gap: var(--space-xl);
   }
 
-  .hero-name {
-    font-size: clamp(2.5rem, 10vw, 4rem);
+  .hero-graphic {
+    width: min(92%, 460px);
   }
+
+}
+
+/* Visually hidden h1 (the artwork carries the name visually) */
+.hero-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }

@@ -3,7 +3,58 @@
    ============================================ */
 
 /* — Google Fonts — */
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* — Typekit Custom Font: rrrg — */
+@font-face {
+  font-family: 'rrrg';
+  src: url('https://use.typekit.net/af/f44e95/000000000000000077359a4b/31/l?subset_id=1&fvd=i4&v=3') format("woff2"),
+       url('https://use.typekit.net/af/f44e95/000000000000000077359a4b/31/d?subset_id=1&fvd=i4&v=3') format("woff"),
+       url('https://use.typekit.net/af/f44e95/000000000000000077359a4b/31/a?subset_id=1&fvd=i4&v=3') format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-stretch: normal;
+  font-display: auto;
+}
+
+@font-face {
+  font-family: 'rrrg';
+  src: url('https://use.typekit.net/af/f44e95/000000000000000077359a4b/31/l?subset_id=1&fvd=i4&v=3') format("woff2"),
+       url('https://use.typekit.net/af/f44e95/000000000000000077359a4b/31/d?subset_id=1&fvd=i4&v=3') format("woff"),
+       url('https://use.typekit.net/af/f44e95/000000000000000077359a4b/31/a?subset_id=1&fvd=i4&v=3') format("opentype");
+  font-weight: 100 900;
+  font-style: italic;
+  font-stretch: normal;
+  font-display: auto;
+}
+
+@font-face {
+  font-family: 'rrrg';
+  src: url('https://use.typekit.net/af/f44e95/000000000000000077359a4b/31/l?subset_id=1&fvd=i4&v=3') format("woff2"),
+       url('https://use.typekit.net/af/f44e95/000000000000000077359a4b/31/d?subset_id=1&fvd=i4&v=3') format("woff"),
+       url('https://use.typekit.net/af/f44e95/000000000000000077359a4b/31/a?subset_id=1&fvd=i4&v=3') format("opentype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-stretch: normal;
+  font-display: auto;
+}
+
+/* — Local Custom Font: Arial Black (for Headings) — */
+@font-face {
+  font-family: 'Arial Black';
+  src: url('/assest/fonts/ariblk.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ariblk';
+  src: url('/assest/fonts/ariblk.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* — Custom Properties — */
 :root {
@@ -24,8 +75,8 @@
   --accent-gold: var(--color-muted-gold);
 
   /* Typography */
-  --font-display: 'Fraunces', 'Georgia', serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Arial Black', 'ariblk', -apple-system, sans-serif;
+  --font-body: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* Type Scale (fluid-ish) */
   --text-xs: clamp(0.7rem, 0.65rem + 0.25vw, 0.8rem);
@@ -91,6 +142,7 @@ body {
   color: var(--text-primary);
   background-color: var(--bg-primary);
   overflow-x: hidden;
+  font-style: normal;
 }
 
 img,
@@ -104,8 +156,12 @@ a {
   text-decoration: none;
 }
 
-button {
+button,
+input,
+textarea,
+select {
   font-family: inherit;
+  font-style: normal;
   cursor: pointer;
   border: none;
   background: none;
@@ -117,9 +173,13 @@ ul, ol {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.08em;
+  font-style: normal;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1;
+  text-rendering: optimizeLegibility;
 }
 
 /* — Utility Classes — */
@@ -152,7 +212,10 @@ h1, h2, h3, h4, h5, h6 {
 .section-title {
   font-family: var(--font-display);
   font-size: var(--text-2xl);
-  font-weight: 400;
+  font-weight: 900;
+  letter-spacing: -0.08em;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1;
   margin-bottom: var(--space-xl);
   position: relative;
   display: inline-block;
@@ -184,6 +247,20 @@ h1, h2, h3, h4, h5, h6 {
 
 .diamond--gold {
   background-color: var(--accent-gold);
+}
+
+/* — Title rows: the diamond sits on the same line as the rule under the title — */
+:is(.about, .experience, .education, .tools, .hero-projects) :is([class$="-title-wrapper"], .projects-header) {
+  align-items: flex-end;
+  padding-bottom: var(--space-xl); /* replaces the h2's bottom margin so spacing is unchanged */
+}
+
+:is(.about, .experience, .education, .tools, .hero-projects) .section-title {
+  margin-bottom: 0;
+}
+
+:is(.about, .experience, .education, .tools, .hero-projects) :is([class$="-title-wrapper"], .projects-header) > .diamond {
+  margin-bottom: -3.5px; /* centre the rotated 8px diamond on the 1px rule */
 }
 
 /* — Thin Horizontal Rule — */
@@ -255,26 +332,30 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* — Scrollbar — */
+/* — Scrollbar hidden (page still scrolls) — */
+html {
+  scrollbar-width: none;
+}
+
 ::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg-primary);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--accent-gold);
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
+  display: none;
 }
 
 /* — Selection — */
 ::selection {
   background-color: var(--accent);
   color: var(--text-light);
+}
+
+/* — Brand logos painted with currentColor (see BrandIcon) — */
+.brand-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
 }

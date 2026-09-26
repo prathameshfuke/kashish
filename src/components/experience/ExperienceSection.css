@@ -1,6 +1,7 @@
 .experience {
   background-color: var(--bg-primary);
   overflow: visible;
+  overflow-x: clip; /* clip (not hidden) keeps the sticky card stack working */
   position: relative;
 }
 
@@ -55,7 +56,7 @@
   width: 100%;
   height: 100%;
   background-color: var(--bg-card);
-  border: 1px solid var(--color-warm-cream);
+  border: 1px solid var(--accent-gold);
   border-radius: var(--border-radius);
   padding: var(--space-xl) !important;
   display: flex;
@@ -67,8 +68,19 @@
 }
 
 .experience-swap-card.active {
-  border-color: var(--accent);
+  background-color: #720F14;
+  border-color: var(--accent-gold);
+  color: #FBFCEF;
   box-shadow: var(--shadow-card);
+}
+
+.experience-swap-card.active .diamond--gold {
+  background-color: #EEB6AC;
+}
+
+.experience-swap-card.active .experience-click-cue {
+  color: #FBFCEF;
+  opacity: 0.65;
 }
 
 .experience-swap-header {
@@ -207,7 +219,10 @@
 .experience-company-title {
   font-family: var(--font-display);
   font-size: var(--text-2xl);
-  font-weight: 400;
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1;
   color: var(--text-primary);
 }
 

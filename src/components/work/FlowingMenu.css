@@ -35,9 +35,11 @@
   text-decoration: none;
   white-space: nowrap;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 900;
   font-size: 4vh;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.06em;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1;
 }
 
 .menu__item-link:hover {

@@ -1,29 +1,56 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Mail } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import Footer from '../components/footer/Footer';
+import PulseHeart from '../components/pulseheart/PulseHeart';
+import BrandIcon from '../components/common/BrandIcon';
+import linkedinLogo from '../assets/icons/linkedin.svg';
+import behanceLogo from '../assets/icons/behance.svg';
+import { socials } from '../data/projects';
 import './Contact.css';
+
+// Shared like counter (abacus.jasoncameron.dev: free, no auth, CORS open).
+// ponytail: third-party counter, swap for a Vercel KV route if it ever needs guarantees.
+const LIKES_URL = 'https://abacus.jasoncameron.dev';
+const LIKES_KEY = 'kashishoswal-portfolio/likes';
+const LIKED_KEY = 'kashish-liked';
+
+// One like per browser: the shared counter is increment-only.
+const useLikes = () => {
+  const [count, setCount] = useState(null);
+  const [liked, setLiked] = useState(() => {
+    try {
+      return localStorage.getItem(LIKED_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    fetch(`${LIKES_URL}/get/${LIKES_KEY}`)
+      .then((r) => (r.status === 404 ? { value: 0 } : r.json()))
+      .then((d) => setCount(d.value ?? 0))
+      .catch(() => {});
+  }, []);
+
+  const like = () => {
+    setLiked(true);
+    try {
+      localStorage.setItem(LIKED_KEY, '1');
+    } catch {}
+    fetch(`${LIKES_URL}/hit/${LIKES_KEY}`)
+      .then((r) => r.json())
+      .then((d) => typeof d.value === 'number' && setCount(d.value))
+      .catch(() => {});
+  };
+
+  return { count, liked, like };
+};
 
 const Lanyard = lazy(() => import('../components/lanyard/Lanyard'));
 
-const LinkedinIcon = ({ size = 18 }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-    <rect width="4" height="12" x="2" y="9" />
-    <circle cx="4" cy="4" r="2" />
-  </svg>
-);
+const LinkedinIcon = ({ size = 18 }) => <BrandIcon src={linkedinLogo} size={size} />;
+const BehanceIcon = ({ size = 18 }) => <BrandIcon src={behanceLogo} size={size} />;
 
 const pageVariants = {
   initial: { opacity: 0, y: 20 },
@@ -34,23 +61,23 @@ const pageVariants = {
 const contactLinks = [
   {
     label: 'Email',
-    value: 'kashishoswal@email.com',
-    href: 'mailto:kashishoswal@email.com',
+    value: socials.email,
+    href: `mailto:${socials.email}`,
     icon: Mail,
     external: false
   },
   {
     label: 'LinkedIn',
     value: 'linkedin.com/in/kashishoswal',
-    href: 'https://linkedin.com/in/kashishoswal',
+    href: socials.linkedin,
     icon: LinkedinIcon,
     external: true
   },
   {
     label: 'Behance',
-    value: 'behance.net/kashishoswal',
-    href: 'https://behance.net/kashishoswal',
-    icon: ExternalLink,
+    value: 'behance.net/kashishoswal1',
+    href: socials.behance,
+    icon: BehanceIcon,
     external: true
   }
 ];
@@ -79,6 +106,7 @@ const ContactCardFallback = ({ isLoading = false }) => (
 
 const Contact = () => {
   const prefersReducedMotion = useReducedMotionPreference();
+  const { count, liked, like } = useLikes();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -122,6 +150,23 @@ const Contact = () => {
                 </a>
               ))}
             </nav>
+
+            <div className="contact-like">
+              <p>Enjoyed the portfolio?</p>
+              <PulseHeart
+                count={count ?? 0}
+                showCount={count !== null}
+                liked={liked}
+                disabled={liked}
+                onChange={(next) => next && like()}
+                label="Like this portfolio"
+                size={22}
+                pillColor="#720F14"
+                idleColor="#EEB6AC"
+                likedColor="#B31217"
+                textColor="#FBFCEF"
+              />
+            </div>
           </div>
 
           <div className="contact-lanyard-stage" aria-label="Interactive contact card">

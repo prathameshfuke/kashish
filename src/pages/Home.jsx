@@ -6,6 +6,7 @@ import HeroProjects from '../components/gallery/HeroProjects';
 import ScrollVelocity from '../components/scrollvelocity/ScrollVelocity';
 import ExperienceSection from '../components/experience/ExperienceSection';
 import EducationSection from '../components/education/EducationSection';
+import ToolsSection from '../components/tools/ToolsSection';
 import Footer from '../components/footer/Footer';
 
 const pageVariants = {
@@ -41,6 +42,7 @@ const Home = () => {
       />
       <ExperienceSection />
       <EducationSection />
+      <ToolsSection />
       <Footer />
     </motion.div>
   );

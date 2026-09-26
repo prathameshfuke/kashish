@@ -55,9 +55,11 @@
 .contact-copy h1 {
   font-family: var(--font-display);
   font-size: clamp(3.5rem, 9vw, 8.5rem);
-  font-weight: 300;
+  font-weight: 900;
   line-height: 0.9;
-  letter-spacing: 0;
+  letter-spacing: -0.08em;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1;
   color: #720F14;
 }
 
@@ -103,8 +105,8 @@
 }
 
 .contact-link:hover {
-  color: #E9532C;
-  text-decoration-color: #E9532C;
+  color: var(--color-crimson, #B31217);
+  text-decoration-color: var(--color-crimson, #B31217);
   text-decoration-thickness: 2px;
 }
 
@@ -208,7 +210,8 @@
     gap: 0.65rem;
   }
 
-  .contact-link svg {
+  .contact-link svg,
+  .contact-link .brand-icon {
     display: none;
   }
 
@@ -227,4 +230,22 @@
   .contact-link {
     transition: none;
   }
+}
+
+/* Like heart */
+.contact-like {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.25rem 0 1rem;
+}
+
+.contact-like p {
+  font-size: var(--text-xs);
+  color: rgba(0, 0, 0, 0.68);
+}
+
+/* Liked state is disabled (one like per browser) but shouldn't look dimmed */
+.contact-like .pulse-heart:disabled {
+  opacity: 1;
 }

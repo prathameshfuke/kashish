@@ -20,7 +20,10 @@
 .footer-title {
   font-family: var(--font-display);
   font-size: var(--text-3xl);
-  font-weight: 300;
+  font-weight: 900;
+  letter-spacing: -0.08em;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1;
   color: var(--color-ivory);
   line-height: 1.2;
 }

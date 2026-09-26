@@ -108,22 +108,33 @@ function getFontSize(font) {
   return match ? parseInt(match[1], 10) : 30;
 }
 
+// Titles are rasterised to a canvas and then scaled onto a plane, so draw at 3x for crisp text
+// and use the same tight tracking as the site's Arial Black headings.
+const TEXT_SCALE = 3;
+const TEXT_TRACKING = -0.04; // em
+
 function createTextTexture(gl, text, font = 'bold 30px monospace', color = 'black') {
   const canvas = document.createElement('canvas');
   const context = canvas.getContext('2d');
-  context.font = font;
+  const size = getFontSize(font) * TEXT_SCALE;
+  const scaledFont = font.replace(/\d+px/, `${size}px`);
+  const applyStyle = () => {
+    context.font = scaledFont;
+    if ('letterSpacing' in context) context.letterSpacing = `${TEXT_TRACKING * size}px`;
+  };
+  applyStyle();
   const metrics = context.measureText(text);
   const textWidth = Math.ceil(metrics.width);
-  const textHeight = Math.ceil(getFontSize(font) * 1.2);
-  canvas.width = textWidth + 20;
-  canvas.height = textHeight + 20;
-  context.font = font;
+  const textHeight = Math.ceil(size * 1.2);
+  canvas.width = textWidth + 20 * TEXT_SCALE;
+  canvas.height = textHeight + 20 * TEXT_SCALE;
+  applyStyle();
   context.fillStyle = color;
   context.textBaseline = 'middle';
   context.textAlign = 'center';
   context.clearRect(0, 0, canvas.width, canvas.height);
   context.fillText(text, canvas.width / 2, canvas.height / 2);
-  const texture = new Texture(gl, { generateMipmaps: false });
+  const texture = new Texture(gl, { generateMipmaps: true });
   texture.image = canvas;
   return { texture, width: canvas.width, height: canvas.height };
 }
@@ -261,11 +272,15 @@ class Media {
     });
     const img = new Image();
     img.crossOrigin = 'anonymous';
-    img.src = this.image;
-    img.onload = () => {
+    const handleLoad = () => {
       texture.image = img;
       this.program.uniforms.uImageSizes.value = [img.naturalWidth, img.naturalHeight];
     };
+    img.onload = handleLoad;
+    img.src = this.image;
+    if (img.complete && img.naturalWidth !== 0) {
+      handleLoad();
+    }
   }
   createMesh() {
     this.plane = new Mesh(this.gl, { geometry: this.geometry, program: this.program });

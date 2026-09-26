@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { X } from 'lucide-react';
 import './LoadingScreen.css';
@@ -10,7 +10,6 @@ const LoadingScreen = ({ onComplete }) => {
   const containerRef = useRef(null);
   const videoRef = useRef(null);
   const completedRef = useRef(false);
-  const [isReady, setIsReady] = useState(false);
 
   const finishLoading = () => {
     if (completedRef.current) return;
@@ -65,16 +64,10 @@ const LoadingScreen = ({ onComplete }) => {
           muted
           playsInline
           preload="auto"
-          onCanPlay={() => setIsReady(true)}
           onEnded={finishLoading}
           onError={() => window.setTimeout(finishLoading, 800)}
           aria-label="Kashish Oswal portfolio loading animation"
         />
-      </div>
-
-      <div className={`loading-video-cover ${isReady ? 'is-ready' : ''}`}>
-        <span className="loading-mark">Kashish Oswal</span>
-        <span className="loading-rule" />
       </div>
 
       <button

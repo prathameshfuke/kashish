@@ -1,27 +1,14 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Mail, ExternalLink } from 'lucide-react';
+import { Mail } from 'lucide-react';
+import BrandIcon from '../common/BrandIcon';
+import linkedinLogo from '../../assets/icons/linkedin.svg';
+import behanceLogo from '../../assets/icons/behance.svg';
+import { socials } from '../../data/projects';
 import './Footer.css';
 
-const Linkedin = ({ size = 18 }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className="lucide lucide-linkedin"
-  >
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-    <rect width="4" height="12" x="2" y="9" />
-    <circle cx="4" cy="4" r="2" />
-  </svg>
-);
+const Linkedin = ({ size = 18 }) => <BrandIcon src={linkedinLogo} size={size} />;
 
 
 gsap.registerPlugin(ScrollTrigger);
@@ -65,16 +52,16 @@ const Footer = () => {
 
         <div className="footer-links">
           <a
-            href="mailto:kashishoswal@email.com"
+            href={`mailto:${socials.email}`}
             className="footer-link"
             aria-label="Send email"
           >
             <Mail size={18} />
-            <span>kashishoswal@email.com</span>
+            <span>{socials.email}</span>
           </a>
 
           <a
-            href="https://linkedin.com/in/kashishoswal"
+            href={socials.linkedin}
             target="_blank"
             rel="noopener noreferrer"
             className="footer-link"
@@ -85,13 +72,13 @@ const Footer = () => {
           </a>
 
           <a
-            href="https://behance.net/kashishoswal"
+            href={socials.behance}
             target="_blank"
             rel="noopener noreferrer"
             className="footer-link"
             aria-label="Behance portfolio"
           >
-            <ExternalLink size={18} />
+            <BrandIcon src={behanceLogo} size={18} />
             <span>Behance</span>
           </a>
         </div>

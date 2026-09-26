@@ -74,7 +74,7 @@ const ExperienceSection = () => {
         trigger: '.experience-timeline',
         start: 'top 100%',
         end: 'bottom 0%',
-        onUpdate: (self) => {
+        onUpdate: () => {
           if (isUpdatingRef.current) return;
           
           const items = document.querySelectorAll('.experience-timeline-item');
@@ -153,8 +153,8 @@ const ExperienceSection = () => {
                 <CardSwap
                   width={dimensions.width}
                   height={dimensions.height}
-                  cardDistance={12}
-                  verticalDistance={12}
+                  cardDistance={8}
+                  verticalDistance={8}
                   autoplay={false}
                   pauseOnHover={true}
                   skewAmount={1.5}
@@ -204,7 +204,9 @@ const ExperienceSection = () => {
                       <span className="experience-timeline-period">{exp.period}</span>
                     </div>
                     <p className="experience-timeline-role">{exp.role}</p>
-                    <p className="experience-timeline-desc">{exp.description}</p>
+                    {exp.description.map((line) => (
+                      <p className="experience-timeline-desc" key={line}>{line}</p>
+                    ))}
                   </div>
                 </div>
               ))}

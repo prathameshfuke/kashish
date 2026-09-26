@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import aboutImg from '../../../assest/loadingpage/about.jpg';
 import './AboutSection.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -91,13 +92,14 @@ const AboutSection = () => {
           </div>
 
           <div className="about-model-wrapper">
-            <div className="about-model-placeholder">
-              <div className="about-model-inner">
-                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" opacity="0.3">
-                  <path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
-                  <path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
-                  <path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5" />
-                </svg>
+            <div className="about-photo-card">
+              <div className="about-photo-container">
+                <img
+                  src={aboutImg}
+                  alt="Kashish Oswal"
+                  className="about-photo"
+                  loading="lazy"
+                />
               </div>
               <p className="about-model-caption">
                 Off the clock: restoring old cars, bad puns, and oversized coffee.

@@ -15,7 +15,7 @@ const HeroProjects = () => {
   const featuredProjects = getFeaturedProjects();
 
   const galleryItems = featuredProjects.map(p => ({
-    image: p.image,
+    image: p.homeImage || p.image,
     text: p.title
   }));
 
@@ -80,8 +80,7 @@ const HeroProjects = () => {
           textColor="#12131C"
           borderRadius={0.05}
           scrollEase={0.08}
-          fontUrl="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&display=swap"
-          font="bold 24px Fraunces"
+          font="900 24px 'Arial Black'"
           scrollSpeed={2}
         />
       </div>

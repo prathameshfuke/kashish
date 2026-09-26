@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import FlowingMenu from '../components/work/FlowingMenu';
 import InfiniteMenu from '../components/work/InfiniteMenu';
 import Footer from '../components/footer/Footer';
-import projects, { categories, getProjectsByCategory } from '../data/projects';
+import { categories, getProjectsByCategory } from '../data/projects';
 import './Work.css';
 
 const pageVariants = {
@@ -28,7 +28,7 @@ const Work = () => {
 
   const filteredProjects = useMemo(() => {
     return getProjectsByCategory(activeCategory).map(p => ({
-      image: p.image,
+      image: p.circularImage || p.workImage || p.image,
       link: p.link,
       title: p.title,
       description: p.description

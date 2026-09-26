@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ChevronDown } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import archiveArt from '../../assets/hero-creative-archive.png';
 import './HeroSection.css';
 
 const HeroSection = () => {
   const heroRef = useRef(null);
-  const titleRef = useRef(null);
-  const subtitleRef = useRef(null);
   const scrollCueRef = useRef(null);
 
   useEffect(() => {
@@ -14,47 +14,10 @@ const HeroSection = () => {
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ delay: 0.2 });
-
-      // Diamond marker pops in
-      tl.from('.hero-diamond', {
-        scale: 0,
-        rotation: 0,
-        duration: 0.5,
-        ease: 'back.out(1.7)'
-      });
-
-      // Name animates in
-      tl.from('.hero-name', {
-        y: 60,
-        opacity: 0,
-        duration: 0.8,
-        ease: 'power3.out'
-      }, '-=0.2');
-
-      // Subtitle line
-      tl.from('.hero-subtitle', {
-        y: 40,
-        opacity: 0,
-        duration: 0.7,
-        ease: 'power3.out'
-      }, '-=0.4');
-
-      // Rule extends
-      tl.from('.hero-rule', {
-        scaleX: 0,
-        transformOrigin: 'left center',
-        duration: 0.8,
-        ease: 'expo.out'
-      }, '-=0.3');
-
-      // Scroll cue fades in
-      tl.from(scrollCueRef.current, {
-        opacity: 0,
-        y: 10,
-        duration: 0.5,
-        ease: 'power3.out'
-      }, '-=0.1');
+      // Entrance: runs once on mount
+      gsap.timeline({ delay: 0.2 })
+        .from('.hero-graphic', { opacity: 0, scale: 0.96, y: 16, duration: 1.1, ease: 'power3.out' })
+        .from(scrollCueRef.current, { opacity: 0, y: 10, duration: 0.5, ease: 'power3.out' }, '-=0.4');
     }, heroRef);
 
     return () => ctx.revert();
@@ -62,21 +25,14 @@ const HeroSection = () => {
 
   return (
     <section className="hero" ref={heroRef} id="hero">
-      <div className="hero-content">
-        <div className="hero-diamond-wrapper">
-          <span className="diamond hero-diamond" />
-        </div>
-        
-        <h1 className="hero-name" ref={titleRef}>
-          Kashish Oswal
-        </h1>
-        
-        <div className="hero-rule" />
-        
-        <p className="hero-subtitle" ref={subtitleRef}>
-          Visual Communication Designer<br />
-          <span className="hero-subtitle-fields">Branding, Editorial, UI/UX & Packaging</span>
-        </p>
+      <div className="hero-grain" aria-hidden="true" />
+
+      <h1 className="hero-sr">Kashish Oswal — Visual Communication Designer</h1>
+
+      <div className="hero-graphic">
+        <Link to="/work" className="hero-graphic-link" aria-label="View Kashish's work archive">
+          <img src={archiveArt} alt="" width="1618" height="555" />
+        </Link>
       </div>
 
       <div className="hero-scroll-cue" ref={scrollCueRef}>
