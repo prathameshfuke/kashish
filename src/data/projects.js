@@ -49,7 +49,7 @@ const projects = [
     circularImage: typeZineDisc,
     homeImage: typeZineImg,
     title: 'Type Zine',
-    category: 'typography',
+    category: 'editorial',
     description: 'Experimental type specimen exploring letterform anatomy and rhythm.',
     image: 'https://picsum.photos/seed/type-zine/800/600?grayscale',
     link: 'https://www.behance.net/gallery/218226883/Font-Type-Zine',
@@ -70,7 +70,7 @@ const projects = [
     id: 'mood-boosting-chocolates',
     circularImage: moodDisc,
     title: 'Mood Boosting Chocolates',
-    category: 'packaging',
+    category: ['packaging', 'branding'],
     description: 'Packaging design for a chocolate brand centered on emotional wellness.',
     homeImage: moodBoostingChocolatesImg,
     image: 'https://picsum.photos/seed/choco-mood/800/600?grayscale',
@@ -81,7 +81,7 @@ const projects = [
     id: 'fastup-x-3-idiots',
     circularImage: fastupDisc,
     title: 'FastUP x 3 Idiots',
-    category: 'branding',
+    category: 'packaging',
     description: 'FastUP x 3 Idiots campaign design.',
     homeImage: fastupImg,
     image: fastupImg,
@@ -92,7 +92,7 @@ const projects = [
     id: 'rooh-afza',
     circularImage: roohAfzaDisc,
     title: 'Rooh Afza',
-    category: 'packaging',
+    category: 'branding',
     description: 'Branding and packaging design for Rooh Afza.',
     homeImage: roohAfzaImg,
     image: roohAfzaImg,
@@ -103,7 +103,7 @@ const projects = [
     id: 'saar-brochure',
     circularImage: saarDisc,
     title: 'Saar Brochure Design',
-    category: 'branding',
+    category: 'editorial',
     description: 'Corporate brochure balancing information density with visual breathing room.',
     image: 'https://picsum.photos/seed/saar-broch/800/600?grayscale',
     link: 'https://www.behance.net/gallery/241963101/Saar-Brochure-Design',
@@ -118,8 +118,7 @@ export const categories = [
   { id: 'editorial', label: 'Editorial/Publication', image: 'https://picsum.photos/seed/cat-edit/600/400?grayscale' },
   { id: 'packaging', label: 'Packaging', image: 'https://picsum.photos/seed/cat-pack/600/400?grayscale' },
   { id: 'ui-ux', label: 'UI/UX', image: 'https://picsum.photos/seed/cat-uiux/600/400?grayscale' },
-  { id: 'wayfinding', label: 'Wayfinding', image: 'https://picsum.photos/seed/cat-way/600/400?grayscale' },
-  { id: 'typography', label: 'Typography', image: 'https://picsum.photos/seed/cat-type/600/400?grayscale' }
+  { id: 'wayfinding', label: 'Wayfinding', image: 'https://picsum.photos/seed/cat-way/600/400?grayscale' }
 ];
 
 // Experience entries from the resume, most recent first.
@@ -279,10 +278,10 @@ export const education = [
 // Helper: get featured projects for CircularGallery
 export const getFeaturedProjects = () => projects.filter(p => p.featured);
 
-// Helper: filter projects by category
+// Helper: filter projects by category (a project's `category` may be a string or an array)
 export const getProjectsByCategory = (categoryId) => {
   if (categoryId === 'all') return projects;
-  return projects.filter(p => p.category === categoryId);
+  return projects.filter(p => [].concat(p.category).includes(categoryId));
 };
 
 export default projects;
