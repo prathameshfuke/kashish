@@ -15,7 +15,10 @@
   margin: var(--space-lg) 0 var(--space-xl);
 }
 
-.projects-cta {
+.projects-cta.link-arrow {
+  font-size: 1.5rem;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
   margin-top: var(--space-lg);
 }
 

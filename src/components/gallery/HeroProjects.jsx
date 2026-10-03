@@ -88,7 +88,7 @@ const HeroProjects = () => {
       <div className="container">
         <button className="projects-cta link-arrow" onClick={() => navigate('/work')}>
           View All Work
-          <ArrowRight size={16} />
+          <ArrowRight size={22} />
         </button>
       </div>
     </section>

@@ -129,7 +129,7 @@ const Contact = () => {
                 <span>Contact</span>
               </div>
               <h1 id="contact-title">Let's Talk</h1>
-              <p>Drag the card. Flip it. Or just use the links below.</p>
+              <p>Drag the card. Or just use the links below.</p>
             </div>
 
             <nav className="contact-links" aria-label="Contact links">

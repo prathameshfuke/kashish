@@ -74,7 +74,7 @@ const Work = () => {
       <div className="work-grid-section">
         <InfiniteMenu
           items={filteredProjects}
-          scale={1.0}
+          scale={1.35}
         />
       </div>
 

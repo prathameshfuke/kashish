@@ -1,3 +1,5 @@
+import BrandIcon from '../common/BrandIcon';
+import behanceLogo from '../../assets/icons/behance.svg';
 import { useEffect, useRef, useState } from 'react';
 import { mat4, quat, vec2, vec3 } from 'gl-matrix';
 import './InfiniteMenu.css';
@@ -499,6 +501,7 @@ export default function InfiniteMenu({ items = [], scale = 1.0 }) {
 
   return (
     <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+      <p className="globe-hint">Drag the globe to rotate and explore projects</p>
       <canvas id="infinite-grid-menu-canvas" ref={canvasRef} />
       {activeItem && (
         <>
@@ -513,7 +516,8 @@ export default function InfiniteMenu({ items = [], scale = 1.0 }) {
               aria-label={`View ${activeItem.title} on Behance`}
               className={`action-button ${isMoving ? 'inactive' : 'active'}`}
             >
-              <p className="action-button-icon">&#x2197;</p>
+              <BrandIcon src={behanceLogo} size={24} />
+              <span>Open link to see the project</span>
             </div>
           )}
         </>
