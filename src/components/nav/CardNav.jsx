@@ -7,6 +7,7 @@ import linkedinLogo from '../../assets/icons/linkedin.svg';
 import behanceLogo from '../../assets/icons/behance.svg';
 import BrandIcon from '../common/BrandIcon';
 import { socials } from '../../data/projects';
+import { visibleCategories } from '../../data/categories';
 import './CardNav.css';
 
 const CardNav = ({
@@ -23,6 +24,11 @@ const CardNav = ({
   const navRef = useRef(null);
   const cardsRef = useRef([]);
   const tlRef = useRef(null);
+
+  const workLinks = (ids) =>
+    visibleCategories
+      .filter((c) => ids.includes(c.id))
+      .map((c) => ({ label: c.label, ariaLabel: c.label, href: c.path }));
 
   const items = [
     {
@@ -43,8 +49,15 @@ const CardNav = ({
       textColor: '#FBFCEF',
       links: [
         { label: 'Featured', ariaLabel: 'Featured Projects', href: '/#projects' },
-        { label: 'All Work', ariaLabel: 'All Work', href: '/work' }
+        ...workLinks(['design', 'thumbnails', 'ai'])
       ]
+    },
+    {
+      label: 'Content',
+      href: workLinks(['video', 'social', 'strategy'])[0]?.href ?? '/services',
+      bgColor: '#720F14',
+      textColor: '#FBFCEF',
+      links: workLinks(['video', 'social', 'strategy'])
     },
     {
       label: 'Contact',
@@ -52,12 +65,16 @@ const CardNav = ({
       bgColor: '#720F14',
       textColor: '#FBFCEF',
       links: [
+        { label: 'Services', ariaLabel: 'Services and pricing', href: '/services' },
         { label: 'Email', ariaLabel: 'Email Kashish', href: `mailto:${socials.email}`, icon: <Mail size={16} aria-hidden="true" /> },
         { label: 'LinkedIn', ariaLabel: 'Kashish on LinkedIn', href: socials.linkedin, target: '_blank', icon: <BrandIcon src={linkedinLogo} size={16} /> },
         { label: 'Behance', ariaLabel: 'Kashish on Behance', href: socials.behance, target: '_blank', icon: <BrandIcon src={behanceLogo} size={16} /> }
       ]
     }
   ];
+
+  // an empty Content card is dropped on the live site
+  const cards = items.filter((item) => item.links.length > 0);
 
   const calculateHeight = () => {
     const navEl = navRef.current;
@@ -233,7 +250,7 @@ const CardNav = ({
         </div>
 
         <div className="card-nav-content" aria-hidden={!isExpanded}>
-          {items.map((item, idx) => (
+          {cards.map((item, idx) => (
             <div
               key={`${item.label}-${idx}`}
               className="nav-card"

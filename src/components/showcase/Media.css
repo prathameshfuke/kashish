@@ -1,0 +1,121 @@
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--border-radius);
+  background: var(--color-warm-cream);
+  color: var(--color-ivory);
+  text-align: left;
+  transition: transform var(--duration-med) var(--ease-out), box-shadow var(--duration-med) var(--ease-out);
+}
+
+.tile:hover,
+.tile:focus-visible {
+  transform: scale(1.04);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+.tile:focus-visible {
+  outline: 3px solid var(--accent-gold);
+  outline-offset: -3px;
+}
+
+.tile img,
+.tile video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tile-title {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2.5rem 0.9rem 0.8rem;
+  background: linear-gradient(transparent, rgba(18, 19, 28, 0.82));
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.tile-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(248, 243, 231, 0.92);
+  color: var(--color-crimson);
+  transform: translate(-50%, -50%);
+}
+
+.tile--sample { cursor: default; }
+.tile--tone0 { background: #720F14; }
+.tile--tone1 { background: #B31217; }
+.tile--tone2 { background: #B08D57; }
+.tile--tone3 { background: #2A2C3D; }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  max-width: min(92vw, 1000px);
+  max-height: 92vh;
+  padding: 3.5rem 1rem 1rem;
+  border: none;
+  border-radius: var(--border-radius);
+  background: var(--color-royal-ink);
+  color: var(--color-ivory);
+}
+
+.lightbox[open] { animation: lightbox-in 0.45s var(--ease-out); }
+
+.lightbox::backdrop {
+  background: rgba(18, 19, 28, 0.82);
+  backdrop-filter: blur(6px);
+}
+
+.lightbox img,
+.lightbox video {
+  max-height: 68vh;
+  margin: 0 auto;
+}
+
+.lightbox iframe {
+  display: block;
+  width: min(86vw, 900px);
+  aspect-ratio: 16 / 9;
+  max-height: 68vh;
+  border: 0;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-crimson);
+  color: var(--color-ivory);
+}
+
+.lightbox-caption { padding-top: 1rem; font-size: var(--text-sm); }
+
+.lightbox-caption h2 {
+  font-size: var(--text-xl);
+  letter-spacing: -0.05em;
+  margin-bottom: 0.4rem;
+}
+
+.lightbox-caption a { text-decoration: underline; }
+
+@keyframes lightbox-in {
+  from { opacity: 0; transform: scale(0.92); }
+}

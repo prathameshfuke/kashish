@@ -1,0 +1,15 @@
+.category-menu { height: calc(var(--rows) * 84px); }
+.category-menu .menu__item-link { font-size: clamp(1.3rem, 4vw, 2.1rem); }
+
+/* — Home: What I Do — */
+.what-i-do { padding-top: var(--space-xl); }
+
+.what-i-do-header {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-md);
+  padding-bottom: var(--space-lg);
+}
+
+.what-i-do-header .section-title { margin-bottom: 0; }
+.what-i-do-header .diamond { margin-bottom: -3.5px; }

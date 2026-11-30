@@ -8,6 +8,7 @@ import ExperienceSection from '../components/experience/ExperienceSection';
 import EducationSection from '../components/education/EducationSection';
 import ToolsSection from '../components/tools/ToolsSection';
 import Footer from '../components/footer/Footer';
+import WhatIDo from '../components/showcase/WhatIDo';
 
 const pageVariants = {
   initial: { opacity: 0 },
@@ -29,6 +30,7 @@ const Home = () => {
     >
       <HeroSection />
       <AboutSection />
+      <WhatIDo />
       <HeroProjects />
       <ScrollVelocity
         texts={[

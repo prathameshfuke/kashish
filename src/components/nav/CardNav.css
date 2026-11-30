@@ -233,3 +233,18 @@
     font-size: 13px;
   }
 }
+
+/* Four cards can be taller than a short phone screen: let the open menu scroll */
+@media (max-width: 768px) {
+  .card-nav.open {
+    max-height: calc(100dvh - 2rem);
+  }
+
+  .card-nav.open .card-nav-content {
+    overflow-y: auto;
+  }
+
+  .card-nav.open .nav-card {
+    flex-shrink: 0;
+  }
+}

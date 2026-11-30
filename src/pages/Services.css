@@ -1,0 +1,109 @@
+.resume-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: var(--space-md);
+  color: var(--color-crimson);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.service-list { list-style: none; }
+.service-list li { border-bottom: 1px solid var(--accent-gold); }
+
+.service-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  padding: 1.5rem 1rem;
+  color: var(--color-royal-ink);
+  text-align: left;
+  isolation: isolate;
+  transition: color 0.35s ease;
+}
+
+/* crimson fill rises, like the flowing menu on the Work page */
+.service-row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-crimson);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.55s var(--ease-expo);
+}
+
+.service-row:hover,
+.service-row:focus-visible,
+.service-row[aria-pressed='true'] { color: var(--color-ivory); }
+
+.service-row:hover::before,
+.service-row:focus-visible::before,
+.service-row[aria-pressed='true']::before { transform: scaleY(1); }
+
+.service-mark { transition: transform 0.4s var(--ease-out); }
+.service-row[aria-pressed='true'] .service-mark { transform: rotate(45deg); }
+
+.service-name,
+.service-price { display: grid; gap: 0.2rem; }
+
+.service-name strong {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  letter-spacing: -0.06em;
+  line-height: 1.15;
+}
+
+.service-price { text-align: right; }
+
+.service-name span,
+.service-price span { font-size: var(--text-sm); opacity: 0.8; }
+
+.enquiry {
+  display: grid;
+  gap: var(--space-md);
+  max-width: 620px;
+  padding: var(--space-xl) 0;
+}
+
+.enquiry h2 { font-size: var(--text-2xl); }
+.enquiry label { display: grid; gap: 0.35rem; font-weight: 500; font-size: var(--text-sm); }
+
+.enquiry input,
+.enquiry textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--accent-gold);
+  border-radius: var(--border-radius);
+  background: #FBFCEF;
+  color: var(--color-royal-ink);
+  font-size: var(--text-base);
+  cursor: text;
+  resize: vertical;
+}
+
+.enquiry input:focus-visible,
+.enquiry textarea:focus-visible { outline: 3px solid var(--color-crimson); outline-offset: 1px; }
+
+.enquiry button {
+  justify-self: start;
+  padding: 0.85rem 1.6rem;
+  border-radius: var(--border-radius);
+  background: var(--color-crimson);
+  color: var(--color-ivory);
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.enquiry button:hover { background: #000; }
+.enquiry small { overflow-wrap: anywhere; }
+.enquiry small a { text-decoration: underline; }
+
+@media (max-width: 600px) {
+  .service-row { grid-template-columns: auto 1fr; }
+  .service-price { grid-column: 2; text-align: left; }
+}
